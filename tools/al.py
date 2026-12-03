@@ -466,6 +466,10 @@ def main():
     receive.add_argument("--round", choices=ROUNDS, help="Vòng bạn muốn nhận kết quả")
     sub.add_parser("summary", help="Bảng so sánh các vòng")
     sub.add_parser("check", help="Kiểm trước khi nộp")
+    # Console Windows mặc định cp1252/cp437 không in được tiếng Việt.
+    for stream in (sys.stdout, sys.stderr):
+        if hasattr(stream, "reconfigure"):
+            stream.reconfigure(encoding="utf-8", errors="replace")
     args = parser.parse_args()
     try:
         if args.command == "init":
